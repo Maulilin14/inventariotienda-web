@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario Tienda · Control de inventario para tiendas de barrio</title>
+  <meta name="description" content="Inventario Tienda es una aplicación Android para llevar productos, categorías, entradas y salidas de mercancía y saber cuánto vale el inventario de una tienda de barrio.">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="barra" id="inicio">
+  <div class="contenedor barra__fila">
+    <a class="marca" href="#inicio">
+      <img src="img/icono.svg" alt="" width="32" height="32">
+      <span>Inventario Tienda</span>
+    </a>
+    <button class="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" class="menu">
+      <a href="#funciones">Funciones</a>
+      <a href="#pantallas">Pantallas</a>
+      <a href="#tecnologia">Tecnología</a>
+      <a href="instalacion.html">Instalación</a>
+      <a href="#equipo">Equipo</a>
+      <a class="boton boton--pequeno" href="InventarioTienda.apk" download>Descargar APK</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="contenedor portada__fila">
+      <div class="portada__texto">
+        <p class="etiqueta">Aplicación Android · Gratis</p>
+        <h1>El cuaderno de la tienda, <br>ahora en el celular.</h1>
+        <p class="portada__bajada">Registra tus productos, anota lo que entra y lo que sale y mira en un solo vistazo cuánto vale tu inventario y qué se está acabando.</p>
+        <div class="portada__acciones">
+          <a class="boton" href="InventarioTienda.apk" download>Descargar APK</a>
+          <a class="boton boton--borde" href="instalacion.html">Cómo instalarla</a>
+        </div>
+        <ul class="datos">
+          <li><b>5</b> módulos</li>
+          <li><b>26</b> pruebas unitarias</li>
+          <li><b>Android 8.0</b> o superior</li>
+        </ul>
+      </div>
+      <div class="portada__telefono">
+        <div class="telefono">
+          <img src="img/menu_resumen.webp" alt="Pantalla principal de Inventario Tienda con el valor del inventario y los productos con stock bajo" width="540" height="1073">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="funciones">
+    <div class="contenedor">
+      <p class="etiqueta">Funciones</p>
+      <h2>Todo lo que necesita una tienda pequeña</h2>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <span class="tarjeta__num">01</span>
+          <h3>Usuarios y acceso</h3>
+          <p>Registro e inicio de sesión con roles de administrador y vendedor. Las claves se guardan cifradas con SHA-256.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="tarjeta__num">02</span>
+          <h3>Categorías</h3>
+          <p>Organiza la mercancía por grupos. No deja repetir nombres ni borrar una categoría que todavía tiene productos.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="tarjeta__num">03</span>
+          <h3>Productos</h3>
+          <p>Código, nombre, precio, stock actual y stock mínimo, con buscador por nombre o por código.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="tarjeta__num">04</span>
+          <h3>Entradas y salidas</h3>
+          <p>Cada pedido que llega suma y cada venta resta. Nunca permite sacar más unidades de las que hay.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="tarjeta__num">05</span>
+          <h3>Resumen y alertas</h3>
+          <p>Total de productos, unidades y valor del inventario, más la lista de lo que está por agotarse.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="tarjeta__num">06</span>
+          <h3>Sin internet</h3>
+          <p>Toda la información queda en una base de datos SQLite dentro del celular. Funciona aunque no haya señal.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--suave" id="pantallas">
+    <div class="contenedor">
+      <p class="etiqueta">Pantallas</p>
+      <h2>Así se ve la aplicación</h2>
+      <p class="seccion__bajada">Capturas tomadas del emulador de Android Studio con datos de prueba.</p>
+      <div class="galeria">
+        <figure><img src="img/login.webp" alt="Pantalla de inicio de sesión" loading="lazy" width="540" height="1073"><figcaption>Inicio de sesión</figcaption></figure>
+        <figure><img src="img/lista_productos.webp" alt="Lista de productos con buscador" loading="lazy" width="540" height="1073"><figcaption>Productos</figcaption></figure>
+        <figure><img src="img/categorias.webp" alt="Lista de categorías" loading="lazy" width="540" height="1073"><figcaption>Categorías</figcaption></figure>
+        <figure><img src="img/movimientos.webp" alt="Registro de entradas y salidas" loading="lazy" width="540" height="1073"><figcaption>Entradas y salidas</figcaption></figure>
+        <figure><img src="img/stock_insuficiente.webp" alt="Mensaje de stock insuficiente al registrar una salida" loading="lazy" width="540" height="1073"><figcaption>Validación de stock</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="tecnologia">
+    <div class="contenedor dos-columnas">
+      <div>
+        <p class="etiqueta">Tecnología</p>
+        <h2>Hecha en capas, probada con JUnit</h2>
+        <p>El código está separado en modelo, datos, lógica y vista. La lógica de negocio es Java puro, por eso se prueba sin necesidad de un celular.</p>
+        <a class="enlace" href="https://github.com/Maulilin14/InventarioTienda" target="_blank" rel="noopener">Ver el código fuente en GitHub →</a>
+      </div>
+      <table class="tabla">
+        <tr><th>Lenguaje</th><td>Java 11</td></tr>
+        <tr><th>Plataforma</th><td>Android SDK 35 · mínimo API 26</td></tr>
+        <tr><th>Base de datos</th><td>SQLite (SQLiteOpenHelper)</td></tr>
+        <tr><th>Interfaz</th><td>AndroidX, Material Components 3, RecyclerView</td></tr>
+        <tr><th>Construcción</th><td>Gradle 8.13 con Kotlin DSL</td></tr>
+        <tr><th>Pruebas</th><td>JUnit 4 · 26 pruebas</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion seccion--oscura" id="descarga">
+    <div class="contenedor centro">
+      <h2>Pruébala en tu celular</h2>
+      <p>Descarga el archivo APK (6,4 MB) y sigue los pasos de instalación.</p>
+      <div class="portada__acciones portada__acciones--centro">
+        <a class="boton boton--claro" href="InventarioTienda.apk" download>Descargar APK</a>
+        <a class="boton boton--borde-claro" href="instalacion.html">Ver pasos de instalación</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="equipo">
+    <div class="contenedor">
+      <p class="etiqueta">Equipo</p>
+      <h2>Quiénes la hicimos</h2>
+      <div class="equipo">
+        <div class="persona">
+          <span class="persona__inicial">LM</span>
+          <div>
+            <h3>Linda Saray Morales Butierrez</h3>
+            <p>Diseño de la interfaz, pantallas de acceso, menú y documentación.</p>
+          </div>
+        </div>
+        <div class="persona">
+          <span class="persona__inicial">AC</span>
+          <div>
+            <h3>Alejandro Cruz</h3>
+            <p>Base de datos, lógica de negocio y pruebas unitarias.</p>
+          </div>
+        </div>
+      </div>
+      <p class="nota">Proyecto formativo del programa Análisis y Desarrollo de Software (228118). Sitio sin fines comerciales.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <span>© <span id="anio">2026</span> Inventario Tienda</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
